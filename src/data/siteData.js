@@ -148,6 +148,17 @@ export const SERVICE_CATEGORIES = [
   'Renovation & Maintenance'
 ]
 
+export const SERVICE_CATEGORY_IMAGES = {
+  Electrical:
+    'https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=900&q=80',
+  'CCTV & Security':
+    'https://images.unsplash.com/photo-1557597774-9d273605dfa9?auto=format&fit=crop&w=900&q=80',
+  Networking:
+    'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=900&q=80',
+  'Renovation & Maintenance':
+    'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=80'
+}
+
 export const SERVICES = [
   {
     id: 'panel-upgrade',
@@ -156,7 +167,9 @@ export const SERVICES = [
     description:
       'Breaker panel replacements, sub-panels, load balancing, and dedicated circuits for residential and commercial properties.',
     features: ['100A / 200A service upgrades', 'GFCI & AFCI safety protection', 'Code-compliant circuit labeling'],
-    icon: 'zap'
+    icon: 'zap',
+    image:
+      'https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=900&q=80'
   },
   {
     id: 'lighting-install',
@@ -165,7 +178,9 @@ export const SERVICES = [
     description:
       'Recessed LED fixtures, architectural sconces, dusk-to-dawn exterior lighting, chandeliers, and dimmer controls.',
     features: ['Recessed & cove LED layouts', 'Exterior security & facade lights', 'Smart dimmer & switch setup'],
-    icon: 'lightbulb'
+    icon: 'lightbulb',
+    image:
+      'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80'
   },
   {
     id: 'outlets-wiring',
@@ -174,7 +189,9 @@ export const SERVICES = [
     description:
       'Troubleshooting power loss, upgrading outdated wiring, installing USB/GFCI outlets, and EV charger circuits.',
     features: ['Fast electrical fault diagnostics', 'Full or partial home rewiring', 'Appliance & EV dedicated lines'],
-    icon: 'plug'
+    icon: 'plug',
+    image:
+      'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=900&q=80'
   },
   {
     id: 'cctv-cameras',
@@ -183,7 +200,9 @@ export const SERVICES = [
     description:
       'HD and 4K indoor/outdoor surveillance cameras with clean concealed cabling, NVR recording, and mobile viewing.',
     features: ['Night-vision dome & bullet cams', 'Remote smartphone live access', 'Commercial & home coverage'],
-    icon: 'camera'
+    icon: 'camera',
+    image:
+      'https://images.unsplash.com/photo-1557597774-9d273605dfa9?auto=format&fit=crop&w=900&q=80'
   },
   {
     id: 'intercom-access',
@@ -192,7 +211,9 @@ export const SERVICES = [
     description:
       'Smart video doorbells, multi-unit building intercoms, electric door strikes, and entry monitoring systems.',
     features: ['Multi-tenant intercom panels', 'Smart doorbell integration', 'Secure entry lock wiring'],
-    icon: 'lock'
+    icon: 'lock',
+    image:
+      'https://images.unsplash.com/photo-1558002038-1055907df827?auto=format&fit=crop&w=900&q=80'
   },
   {
     id: 'structured-networking',
@@ -201,7 +222,9 @@ export const SERVICES = [
     description:
       'Cat6 / Cat6A Ethernet drops, patch panels, mesh Wi-Fi access points, and clean network rack organization.',
     features: ['High-speed Cat6A wall jacks', 'Whole-property Wi-Fi coverage', 'Clean rack & patch management'],
-    icon: 'wifi'
+    icon: 'wifi',
+    image:
+      'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=900&q=80'
   },
   {
     id: 'interior-renovation',
@@ -210,7 +233,9 @@ export const SERVICES = [
     description:
       'Complete room refreshes, drywall, framing, trim, flooring, and coordinated electrical-ready renovations.',
     features: ['Kitchen & bathroom updates', 'Drywall, plaster & painting', 'Clean jobsite finish'],
-    icon: 'hammer'
+    icon: 'hammer',
+    image:
+      'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=80'
   },
   {
     id: 'commercial-maintenance',
@@ -219,7 +244,9 @@ export const SERVICES = [
     description:
       'Ongoing electrical, lighting, and facility upkeep for offices, retail stores, restaurants, and apartment buildings.',
     features: ['Preventive safety inspections', 'Storefront & office lighting', 'Prompt repair scheduling'],
-    icon: 'wrench'
+    icon: 'wrench',
+    image:
+      'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80'
   },
   {
     id: 'troubleshooting-safety',
@@ -228,7 +255,9 @@ export const SERVICES = [
     description:
       'Safe diagnosis and repair of tripping breakers, flickering lights, dead outlets, and overloaded circuits.',
     features: ['Thermal & circuit testing', 'Outlet & breaker replacement', 'Clear written estimate upfront'],
-    icon: 'shieldCheck'
+    icon: 'shieldCheck',
+    image:
+      'https://images.unsplash.com/photo-1621905252507-b35492cc74b4?auto=format&fit=crop&w=900&q=80'
   }
 ]
 

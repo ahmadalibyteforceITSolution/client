@@ -17,7 +17,7 @@ import {
   Minus,
   ShoppingCart
 } from 'lucide-vue-next'
-import { SERVICE_CATEGORIES } from '../data/siteData'
+import { SERVICE_CATEGORIES, SERVICE_CATEGORY_IMAGES } from '../data/siteData'
 import { useAppStore } from '../stores/appStore'
 
 const {
@@ -32,6 +32,10 @@ const {
 
 function getCartIndex(title) {
   return state.cart.findIndex((i) => i.service === title)
+}
+
+function getServiceBg(svc) {
+  return svc.image || SERVICE_CATEGORY_IMAGES[svc.category] || SERVICE_CATEGORY_IMAGES.Electrical
 }
 
 const searchQuery = ref('')
@@ -118,6 +122,9 @@ const filteredServices = computed(() => {
 
         <div class="services-grid">
           <article v-for="svc in filteredServices" :key="svc.id" class="tecture-card service-card">
+            <div class="svc-hover-bg" :style="{ backgroundImage: `url(${getServiceBg(svc)})` }" aria-hidden="true"></div>
+            <div class="svc-hover-scrim" aria-hidden="true"></div>
+            <div class="svc-inner">
             <div class="svc-top">
               <span class="svc-cat">{{ svc.category }}</span>
               <span class="svc-ic"><component :is="iconMap[svc.icon] || Zap" :size="20" /></span>
@@ -166,6 +173,7 @@ const filteredServices = computed(() => {
                 <span>Add to Cart</span>
               </button>
             </div>
+            </div>
           </article>
         </div>
 
@@ -194,7 +202,23 @@ const filteredServices = computed(() => {
 .services-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
 @media (min-width: 768px) { .services-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 1120px) { .services-grid { grid-template-columns: repeat(3, 1fr); } }
-.service-card { padding: 1.85rem; display: flex; flex-direction: column; }
+.service-card { position: relative; overflow: hidden; padding: 1.85rem; display: flex; flex-direction: column; }
+.svc-hover-bg { position: absolute; inset: 0; background-size: cover; background-position: center; opacity: 0; transform: scale(1.02); transition: opacity 0.45s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); z-index: 0; }
+.svc-hover-scrim { position: absolute; inset: 0; background: linear-gradient(155deg, rgba(6, 17, 36, 0.86) 0%, rgba(13, 42, 87, 0.76) 100%); opacity: 0; transition: opacity 0.45s ease; z-index: 1; }
+.svc-inner { position: relative; z-index: 2; display: flex; flex-direction: column; flex: 1; }
+.service-card:hover .svc-hover-bg { opacity: 1; transform: scale(1.08); }
+.service-card:hover .svc-hover-scrim { opacity: 1; }
+.service-card:hover .svc-cat { color: #93c5fd; }
+.service-card:hover .svc-ic { background: rgba(96, 165, 250, 0.22); color: #ffffff; border: 1px solid rgba(147, 197, 253, 0.35); }
+.service-card:hover .svc-title { color: #ffffff; }
+.service-card:hover .svc-desc { color: #dbeafe; }
+.service-card:hover .svc-features { color: #f0f6ff; }
+.service-card:hover .feat-ic { color: #60a5fa; }
+.service-card:hover .qty-in { background: rgba(255, 255, 255, 0.14); border-color: rgba(147, 197, 253, 0.4); color: #ffffff; }
+.service-card:hover .inline-stepper { background: rgba(13, 42, 87, 0.75); border-color: #93c5fd; }
+.service-card:hover .inline-stepper span,
+.service-card:hover .inline-stepper button { color: #ffffff; }
+.service-card:hover .view-cart-mini { border-color: rgba(147, 197, 253, 0.55); color: #ffffff; background: rgba(255, 255, 255, 0.1); }
 .svc-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.1rem; }
 .svc-cat { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--blue-primary); }
 .svc-ic { width: 2.85rem; height: 2.85rem; border-radius: 0.8rem; background: var(--blue-tint); color: var(--blue-primary); display: grid; place-items: center; }
