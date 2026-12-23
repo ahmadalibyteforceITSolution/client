@@ -1,38 +1,20 @@
 import { reactive, computed } from 'vue'
-import {
-  SERVICES as DEFAULT_SERVICES,
-  GALLERY_ITEMS as DEFAULT_GALLERY
-} from '../data/siteData'
-
-function loadJson(key, fallback) {
-  try {
-    const raw = localStorage.getItem(key)
-    if (!raw) return fallback
-    return JSON.parse(raw) ?? fallback
-  } catch {
-    return fallback
-  }
-}
-
-function persist(key, val) {
-  localStorage.setItem(key, JSON.stringify(val))
-}
 
 const state = reactive({
-  theme: loadJson('empire_theme_v2', 'light'),
-  cart: loadJson('empire_cart', []),
+  theme: 'light',
+  cart: [],
   cartDrawerOpen: false,
-  orders: loadJson('empire_orders', []),
-  services: loadJson('empire_services_v1', DEFAULT_SERVICES.map((s) => ({ ...s, active: true }))),
-  gallery: loadJson('empire_gallery_v1', [...DEFAULT_GALLERY]),
-  messages: loadJson('empire_messages_v1', []),
+  orders: [],
+  services: [],
+  gallery: [],
+  messages: [],
   prefill: null,
   toast: '',
   apiOnline: false,
   dbEngine: 'connecting',
   loading: false,
-  adminToken: loadJson('empire_admin_token', ''),
-  adminUser: loadJson('empire_admin_user', '')
+  adminToken: sessionStorage.getItem('empire_admin_token') || '',
+  adminUser: sessionStorage.getItem('empire_admin_user') || ''
 })
 
 let toastTimer = null
@@ -65,7 +47,6 @@ export function useAppStore() {
   function applyTheme(next) {
     state.theme = next
     document.documentElement.setAttribute('data-theme', next)
-    persist('empire_theme_v2', next)
   }
 
   function toggleTheme() {
@@ -78,6 +59,7 @@ export function useAppStore() {
       const health = await apiFetch('/api/health')
       state.apiOnline = Boolean(health.ok)
       state.dbEngine = health.database || 'mongodb'
+
       const [services, gallery, orders] = await Promise.all([
         apiFetch('/api/services'),
         apiFetch('/api/gallery'),
@@ -86,31 +68,26 @@ export function useAppStore() {
       state.services = services
       state.gallery = gallery
       state.orders = orders
-      persist('empire_services_v1', services)
-      persist('empire_gallery_v1', gallery)
-      persist('empire_orders', orders)
 
       if (state.adminToken) {
         try {
-          const messages = await apiFetch('/api/messages')
-          state.messages = messages
-          persist('empire_messages_v1', messages)
+          state.messages = await apiFetch('/api/messages')
         } catch {
-          // Session expired
           state.adminToken = ''
           state.adminUser = ''
-          persist('empire_admin_token', '')
-          persist('empire_admin_user', '')
+          sessionStorage.removeItem('empire_admin_token')
+          sessionStorage.removeItem('empire_admin_user')
         }
       }
     } catch {
       state.apiOnline = false
+      state.dbEngine = 'offline'
     } finally {
       state.loading = false
     }
   }
 
-  // Cart Actions
+  // Cart Actions (reactive memory — saved to MongoDB on order submit)
   function openCartDrawer() {
     state.cartDrawerOpen = true
   }
@@ -131,7 +108,6 @@ export function useAppStore() {
         notes: ''
       })
     }
-    persist('empire_cart', state.cart)
     notify(`Added "${serviceTitle}" to cart.`)
     if (openDrawer) state.cartDrawerOpen = true
   }
@@ -139,7 +115,6 @@ export function useAppStore() {
   function incrementCartItem(index) {
     if (!state.cart[index]) return
     state.cart[index].qty += 1
-    persist('empire_cart', state.cart)
   }
 
   function decrementCartItem(index) {
@@ -149,27 +124,23 @@ export function useAppStore() {
     } else {
       state.cart.splice(index, 1)
     }
-    persist('empire_cart', state.cart)
   }
 
   function updateCartItem(index, patch) {
     if (!state.cart[index]) return
     state.cart[index] = { ...state.cart[index], ...patch }
-    persist('empire_cart', state.cart)
   }
 
   function removeCartItem(index) {
     state.cart.splice(index, 1)
-    persist('empire_cart', state.cart)
   }
 
   function clearCart() {
     state.cart = []
-    persist('empire_cart', state.cart)
     notify('Cleared all services from cart.')
   }
 
-  // Orders API + Fallback
+  // Orders — 100% MongoDB API
   async function saveOrder(order) {
     try {
       const saved = await apiFetch('/api/orders', {
@@ -177,14 +148,11 @@ export function useAppStore() {
         body: JSON.stringify(order)
       })
       state.orders.unshift(saved)
-      persist('empire_orders', state.orders)
       state.apiOnline = true
       return saved
-    } catch {
-      const localOrder = { status: 'New', ...order }
-      state.orders.unshift(localOrder)
-      persist('empire_orders', state.orders)
-      return localOrder
+    } catch (err) {
+      notify(err.message || 'Failed to save order to MongoDB.')
+      return null
     }
   }
 
@@ -196,8 +164,7 @@ export function useAppStore() {
       })
       const idx = state.orders.findIndex((o) => o.id === id)
       if (idx !== -1) state.orders[idx] = updated
-      persist('empire_orders', state.orders)
-      notify(`Order ${id} updated in database.`)
+      notify(`Order ${id} updated in MongoDB.`)
       return updated
     } catch (err) {
       notify(err.message || 'Could not update order.')
@@ -213,8 +180,7 @@ export function useAppStore() {
       })
       const idx = state.orders.findIndex((o) => o.id === id)
       if (idx !== -1) state.orders[idx] = updated
-      persist('empire_orders', state.orders)
-      notify(`Order ${id} saved as "${status}" in database.`)
+      notify(`Order ${id} saved as "${status}" in MongoDB.`)
     } catch (err) {
       notify(err.message || 'Could not update order status.')
     }
@@ -223,15 +189,14 @@ export function useAppStore() {
   async function deleteOrder(id) {
     try {
       await apiFetch(`/api/orders/${encodeURIComponent(id)}`, { method: 'DELETE' })
-    } catch {
-      // fallback local delete
+      state.orders = state.orders.filter((o) => o.id !== id)
+      notify(`Deleted order ${id} from MongoDB.`)
+    } catch (err) {
+      notify(err.message || 'Failed to delete order.')
     }
-    state.orders = state.orders.filter((o) => o.id !== id)
-    persist('empire_orders', state.orders)
-    notify(`Deleted order ${id}.`)
   }
 
-  // Services CRUD (Admin -> SQLite -> Live Frontend)
+  // Services CRUD — 100% MongoDB API
   async function addServiceItem(item) {
     try {
       const created = await apiFetch('/api/services', {
@@ -239,8 +204,7 @@ export function useAppStore() {
         body: JSON.stringify(item)
       })
       state.services.unshift(created)
-      persist('empire_services_v1', state.services)
-      notify(`Saved "${created.title}" to database.`)
+      notify(`Saved "${created.title}" to MongoDB.`)
       return created
     } catch (err) {
       notify(err.message || 'Failed to save service.')
@@ -256,8 +220,7 @@ export function useAppStore() {
       })
       const idx = state.services.findIndex((s) => s.id === id)
       if (idx !== -1) state.services[idx] = updated
-      persist('empire_services_v1', state.services)
-      notify(`Updated "${updated.title}" in database.`)
+      notify(`Updated "${updated.title}" in MongoDB.`)
       return updated
     } catch (err) {
       notify(err.message || 'Failed to update service.')
@@ -269,14 +232,13 @@ export function useAppStore() {
     try {
       await apiFetch(`/api/services/${encodeURIComponent(id)}`, { method: 'DELETE' })
       state.services = state.services.filter((s) => s.id !== id)
-      persist('empire_services_v1', state.services)
-      notify('Service deleted from database.')
+      notify('Service deleted from MongoDB.')
     } catch (err) {
       notify(err.message || 'Failed to delete service.')
     }
   }
 
-  // Gallery CRUD (Admin -> SQLite -> Live Frontend)
+  // Gallery CRUD — 100% MongoDB API
   async function addGalleryItem(item) {
     try {
       const created = await apiFetch('/api/gallery', {
@@ -284,8 +246,7 @@ export function useAppStore() {
         body: JSON.stringify(item)
       })
       state.gallery.unshift(created)
-      persist('empire_gallery_v1', state.gallery)
-      notify(`Saved "${created.title}" to gallery database.`)
+      notify(`Saved "${created.title}" to MongoDB gallery.`)
       return created
     } catch (err) {
       notify(err.message || 'Failed to add gallery photo.')
@@ -301,8 +262,7 @@ export function useAppStore() {
       })
       const idx = state.gallery.findIndex((g) => g.id === id)
       if (idx !== -1) state.gallery[idx] = updated
-      persist('empire_gallery_v1', state.gallery)
-      notify(`Updated "${updated.title}" in database.`)
+      notify(`Updated "${updated.title}" in MongoDB.`)
       return updated
     } catch (err) {
       notify(err.message || 'Failed to update gallery item.')
@@ -314,14 +274,13 @@ export function useAppStore() {
     try {
       await apiFetch(`/api/gallery/${encodeURIComponent(id)}`, { method: 'DELETE' })
       state.gallery = state.gallery.filter((g) => g.id !== id)
-      persist('empire_gallery_v1', state.gallery)
-      notify('Gallery photo deleted from database.')
+      notify('Gallery photo deleted from MongoDB.')
     } catch (err) {
       notify(err.message || 'Failed to delete photo.')
     }
   }
 
-  // Contact Messages (Frontend -> SQLite -> Admin Inbox)
+  // Contact Messages — 100% MongoDB API
   async function saveMessage(msg) {
     try {
       const created = await apiFetch('/api/messages', {
@@ -329,18 +288,10 @@ export function useAppStore() {
         body: JSON.stringify(msg)
       })
       state.messages.unshift(created)
-      persist('empire_messages_v1', state.messages)
       return created
-    } catch {
-      const fallback = {
-        id: `MSG-${Date.now().toString().slice(-5)}`,
-        created: new Date().toLocaleString(),
-        read: false,
-        ...msg
-      }
-      state.messages.unshift(fallback)
-      persist('empire_messages_v1', state.messages)
-      return fallback
+    } catch (err) {
+      notify(err.message || 'Failed to save message to MongoDB.')
+      return null
     }
   }
 
@@ -349,7 +300,6 @@ export function useAppStore() {
       await apiFetch(`/api/messages/${encodeURIComponent(id)}/read`, { method: 'PATCH' })
       const found = state.messages.find((m) => m.id === id)
       if (found) found.read = true
-      persist('empire_messages_v1', state.messages)
     } catch (err) {
       notify(err.message || 'Could not update message.')
     }
@@ -359,8 +309,7 @@ export function useAppStore() {
     try {
       await apiFetch(`/api/messages/${encodeURIComponent(id)}`, { method: 'DELETE' })
       state.messages = state.messages.filter((m) => m.id !== id)
-      persist('empire_messages_v1', state.messages)
-      notify('Message deleted from database.')
+      notify('Message deleted from MongoDB.')
     } catch (err) {
       notify(err.message || 'Could not delete message.')
     }
@@ -379,10 +328,10 @@ export function useAppStore() {
       })
       state.adminToken = data.token
       state.adminUser = data.username
-      persist('empire_admin_token', data.token)
-      persist('empire_admin_user', data.username)
+      sessionStorage.setItem('empire_admin_token', data.token)
+      sessionStorage.setItem('empire_admin_user', data.username)
       await hydrateFromApi()
-      notify('Signed in to Admin Panel (SQLite connected).')
+      notify('Signed in to Admin Panel (MongoDB connected).')
       return { ok: true }
     } catch (err) {
       return { ok: false, error: err.message }
@@ -395,7 +344,7 @@ export function useAppStore() {
         method: 'POST',
         body: JSON.stringify({ currentPassword, newPassword })
       })
-      notify('Admin password updated in database.')
+      notify('Admin password updated in MongoDB.')
       return { ok: true }
     } catch (err) {
       return { ok: false, error: err.message }
@@ -410,8 +359,8 @@ export function useAppStore() {
     }
     state.adminToken = ''
     state.adminUser = ''
-    persist('empire_admin_token', '')
-    persist('empire_admin_user', '')
+    sessionStorage.removeItem('empire_admin_token')
+    sessionStorage.removeItem('empire_admin_user')
     notify('Signed out of Admin Panel.')
   }
 
