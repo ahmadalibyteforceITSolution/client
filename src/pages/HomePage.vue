@@ -318,10 +318,12 @@ onUnmounted(() => {
 .about-grid { display: grid; grid-template-columns: 1fr; gap: 2.75rem; align-items: center; }
 @media (min-width: 1024px) { .about-grid { grid-template-columns: 1fr 1fr; gap: 4rem; } }
 .about-media-wrap { position: relative; }
-.about-photo-frame { border-radius: 1.5rem; overflow: hidden; border: 1px solid var(--border-line); height: 420px; box-shadow: var(--shadow-elevated); }
+.about-photo-frame { border-radius: 1.5rem; overflow: hidden; border: 1px solid var(--border-line); height: 280px; box-shadow: var(--shadow-elevated); }
+@media (min-width: 640px) { .about-photo-frame { height: 420px; } }
 .about-photo { width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s ease; }
 .about-photo-frame:hover .about-photo { transform: scale(1.04); }
-.about-float-badge { position: absolute; right: 1.25rem; bottom: -1.25rem; background: var(--bg-paper); border: 1px solid var(--border-line); border-radius: 1rem; padding: 1rem 1.35rem; box-shadow: var(--shadow-elevated); display: flex; flex-direction: column; }
+.about-float-badge { position: absolute; right: 0.85rem; bottom: 0.85rem; background: var(--bg-paper); border: 1px solid var(--border-line); border-radius: 1rem; padding: 0.85rem 1.15rem; box-shadow: var(--shadow-elevated); display: flex; flex-direction: column; }
+@media (min-width: 640px) { .about-float-badge { right: 1.25rem; bottom: -1.25rem; padding: 1rem 1.35rem; } }
 .badge-num { font-family: var(--font-display); font-size: 1.65rem; color: var(--blue-primary); line-height: 1.1; }
 .badge-label { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.16em; color: var(--text-muted); margin-top: 0.25rem; }
 .about-para { color: var(--text-muted); font-size: 1rem; margin-top: 1.1rem; line-height: 1.75; }

@@ -296,14 +296,22 @@ onUnmounted(() => {
 <style scoped>
 .hero-section {
   position: relative;
-  min-height: 760px;
-  padding-top: 6.5rem;
-  padding-bottom: 5rem;
+  min-height: 640px;
+  padding-top: 5.5rem;
+  padding-bottom: 4rem;
   background: var(--blue-midnight);
   color: #f0f6ff;
   overflow: hidden;
   display: flex;
   align-items: center;
+}
+
+@media (min-width: 768px) {
+  .hero-section {
+    min-height: 760px;
+    padding-top: 6.5rem;
+    padding-bottom: 5rem;
+  }
 }
 
 .hero-media {
@@ -690,7 +698,13 @@ onUnmounted(() => {
 .overlap-bar-wrap {
   position: relative;
   z-index: 20;
-  margin-top: -2.6rem;
+  margin-top: -1.6rem;
+}
+
+@media (min-width: 768px) {
+  .overlap-bar-wrap {
+    margin-top: -2.6rem;
+  }
 }
 
 .overlap-bar {
@@ -734,6 +748,7 @@ onUnmounted(() => {
   border-radius: 0.8rem;
   border: 1px solid var(--border-line);
   background: var(--bg-subtle);
+  flex: 1 1 180px;
   transition: border-color 0.2s ease;
 }
 

@@ -618,7 +618,8 @@ function exportCsv() {
 }
 
 .picker-select {
-  flex: 1 1 280px;
+  flex: 1 1 220px;
+  min-width: 0;
 }
 
 .table-wrap {
@@ -818,7 +819,14 @@ function exportCsv() {
 
 .search-input {
   padding-left: 2.3rem;
-  min-width: 220px;
+  width: 100%;
+  min-width: 0;
+}
+
+@media (min-width: 640px) {
+  .search-input {
+    min-width: 220px;
+  }
 }
 
 .table-card {
