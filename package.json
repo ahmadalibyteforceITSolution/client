@@ -5,13 +5,17 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "api": "node server/index.js",
     "build": "vite build",
     "preview": "vite preview"
   },
   "dependencies": {
+    "dotenv": "^18.0.10",
     "gsap": "^3.15.1",
     "lucide-vue-next": "^0.469.0",
-    "vue": "^3.5.13"
+    "mongoose": "^9.13.6",
+    "vue": "^3.5.13",
+    "vue-router": "^4.6.5"
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "^5.2.1",

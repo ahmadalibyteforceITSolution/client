@@ -1,5 +1,7 @@
 <script setup>
-import { ref, computed } from 'vue'
+import { ref, computed, watch } from 'vue'
+import { RouterLink } from 'vue-router'
+import { useAppStore } from '../stores/appStore'
 import {
   Plus,
   Trash2,
@@ -37,6 +39,7 @@ const emit = defineEmits([
   'notify'
 ])
 
+const { activeServices } = useAppStore()
 const selectedPick = ref(SERVICES[0].title)
 const copiedSlip = ref(false)
 
@@ -53,7 +56,6 @@ const form = ref({
 })
 
 // Apply prefill whenever quick desk submits
-import { watch } from 'vue'
 watch(
   () => props.prefill,
   (val) => {
@@ -119,8 +121,16 @@ function generateOrder() {
     timestamp: Date.now(),
     name: form.value.name,
     phone: form.value.phone,
-    services: props.cart.map((c) => `${c.service} (x${c.qty})`).join(', '),
+    email: form.value.email,
+    address: form.value.address,
+    property: form.value.property,
     urgency: form.value.urgency,
+    date: form.value.date,
+    time: form.value.time,
+    details: form.value.details,
+    items: props.cart.map((c) => ({ service: c.service, qty: c.qty, notes: c.notes })),
+    services: props.cart.map((c) => `${c.service} (x${c.qty})`).join(', '),
+    status: 'New',
     slip
   })
   emit('notify', `Order ${orderId} generated! Send via WhatsApp, Email, or SMS.`)
@@ -233,9 +243,9 @@ function exportCsv() {
               Select services, fill in your details and send the order by WhatsApp, email or text.
             </p>
           </div>
-          <a href="#services" class="btn-pill btn-outline">
+          <RouterLink to="/services" class="btn-pill btn-outline">
             Browse Services Catalog
-          </a>
+          </RouterLink>
         </div>
 
         <!-- Service Picker Row -->
@@ -246,7 +256,7 @@ function exportCsv() {
             aria-label="Choose a service"
             class="field-input picker-select"
           >
-            <option v-for="svc in SERVICES" :key="svc.id" :value="svc.title">
+            <option v-for="svc in activeServices" :key="svc.id" :value="svc.title">
               {{ svc.category }} — {{ svc.title }}
             </option>
           </select>

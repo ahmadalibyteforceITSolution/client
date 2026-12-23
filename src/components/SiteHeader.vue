@@ -1,15 +1,33 @@
 <script setup>
 import { ref } from 'vue'
-import { Sun, Moon, Phone, Menu, X, Zap, MessageCircle, FileText } from 'lucide-vue-next'
-import { SITE, NAV_LINKS } from '../data/siteData'
+import { RouterLink } from 'vue-router'
+import {
+  Sun,
+  Moon,
+  Phone,
+  Menu,
+  X,
+  ShoppingCart,
+  MessageCircle,
+  FileText,
+  Shield
+} from 'lucide-vue-next'
+import { SITE } from '../data/siteData'
+import { useAppStore } from '../stores/appStore'
 
-defineProps({
-  theme: { type: String, required: true },
-  cartCount: { type: Number, default: 0 }
-})
-
-const emit = defineEmits(['toggle-theme'])
+const { state, totalCartCount, toggleTheme, openCartDrawer } = useAppStore()
 const mobileOpen = ref(false)
+
+const PAGE_LINKS = [
+  { label: 'Home', to: '/' },
+  { label: 'About', to: '/about' },
+  { label: 'Services', to: '/services' },
+  { label: 'Gallery', to: '/gallery' },
+  { label: 'Order', to: '/cart' },
+  { label: 'FAQ', to: '/faq' },
+  { label: 'Contact', to: '/contact' },
+  { label: 'Admin', to: '/admin', isAdmin: true }
+]
 
 function closeMobile() {
   mobileOpen.value = false
@@ -19,8 +37,7 @@ function closeMobile() {
 <template>
   <header class="site-header">
     <div class="container header-inner">
-      <!-- Brand Lockup matching HQ Design: Square emblem + hairline divider + Serif title + tracked subtitle -->
-      <a href="#home" class="brand-lockup" @click="closeMobile">
+      <RouterLink to="/" class="brand-lockup" @click="closeMobile">
         <span class="brand-logo-wrap">
           <img src="/images/logo.png" alt="Empire Electric & Renovation Inc. logo" class="brand-logo-img" />
         </span>
@@ -31,30 +48,41 @@ function closeMobile() {
           </span>
           <span class="brand-sub">{{ SITE.brandSub }}</span>
         </span>
-      </a>
+      </RouterLink>
 
-      <!-- Center Navigation -->
       <nav class="desktop-nav" aria-label="Main navigation">
-        <a
-          v-for="item in NAV_LINKS"
-          :key="item.href"
-          :href="item.href"
+        <RouterLink
+          v-for="item in PAGE_LINKS"
+          :key="item.to"
+          :to="item.to"
           class="nav-link"
+          active-class="active-route"
+          :exact="item.to === '/'"
         >
+          <Shield v-if="item.isAdmin" :size="13" />
           <span>{{ item.label }}</span>
-          <span v-if="item.isOrder" class="order-badge">{{ cartCount }}</span>
-        </a>
+        </RouterLink>
       </nav>
 
-      <!-- Right Actions -->
       <div class="header-actions">
+        <!-- Interactive Cart Drawer Trigger -->
+        <button
+          type="button"
+          class="cart-icon-btn"
+          aria-label="Open service cart"
+          @click="openCartDrawer"
+        >
+          <ShoppingCart :size="17" />
+          <span class="order-badge">{{ totalCartCount }}</span>
+        </button>
+
         <button
           type="button"
           class="icon-circle"
-          :aria-label="theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'"
-          @click="emit('toggle-theme')"
+          :aria-label="state.theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'"
+          @click="toggleTheme"
         >
-          <Sun v-if="theme === 'dark'" :size="17" />
+          <Sun v-if="state.theme === 'dark'" :size="17" />
           <Moon v-else :size="17" />
         </button>
 
@@ -76,34 +104,33 @@ function closeMobile() {
       </div>
     </div>
 
-    <!-- Mobile Navigation Drawer -->
     <div v-if="mobileOpen" class="mobile-drawer">
       <div class="container mobile-drawer-inner">
-        <a
-          v-for="item in NAV_LINKS"
-          :key="item.href"
-          :href="item.href"
+        <RouterLink
+          v-for="item in PAGE_LINKS"
+          :key="item.to"
+          :to="item.to"
           class="mobile-nav-link"
+          active-class="active-route"
           @click="closeMobile"
         >
           <span>{{ item.label }}</span>
-          <span v-if="item.isOrder" class="order-badge">{{ cartCount }}</span>
-        </a>
+          <span v-if="item.to === '/cart'" class="order-badge">{{ totalCartCount }}</span>
+        </RouterLink>
         <div class="mobile-drawer-ctas">
           <a :href="SITE.phones[0].href" class="btn-pill btn-primary" style="width: 100%" @click="closeMobile">
             <Phone :size="14" />
             Call {{ SITE.phones[0].display }}
           </a>
-          <a href="#order" class="btn-pill btn-outline" style="width: 100%" @click="closeMobile">
+          <RouterLink to="/cart" class="btn-pill btn-outline" style="width: 100%" @click="closeMobile">
             <FileText :size="14" />
             Get a Free Estimate
-          </a>
+          </RouterLink>
         </div>
       </div>
     </div>
   </header>
 
-  <!-- HQ Design-style Mobile Sticky Bottom Utility Bar -->
   <div class="mobile-bottom-bar" aria-label="Quick contact bar">
     <a :href="SITE.phones[0].href" class="mbb-item">
       <Phone :size="15" />
@@ -118,10 +145,10 @@ function closeMobile() {
       <MessageCircle :size="15" />
       <span>WhatsApp</span>
     </a>
-    <a href="#order" class="mbb-item">
-      <Zap :size="15" />
-      <span>Estimate</span>
-    </a>
+    <button type="button" class="mbb-item mbb-btn" @click="openCartDrawer">
+      <ShoppingCart :size="15" />
+      <span>Cart ({{ totalCartCount }})</span>
+    </button>
   </div>
 </template>
 
@@ -136,7 +163,6 @@ function closeMobile() {
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--border-line);
-  transition: background-color 0.25s ease, border-color 0.25s ease;
 }
 
 .header-inner {
@@ -197,7 +223,6 @@ function closeMobile() {
   font-family: var(--font-display);
   font-size: 1.05rem;
   color: var(--text-ink);
-  letter-spacing: 0.01em;
 }
 
 .brand-amp {
@@ -255,20 +280,44 @@ function closeMobile() {
   transition: width 0.25s ease;
 }
 
-[data-theme='dark'] .nav-link::after {
-  background: var(--blue-sky);
-}
-
-.nav-link:hover {
+.nav-link:hover,
+.nav-link.active-route {
   color: var(--blue-primary);
 }
 
-[data-theme='dark'] .nav-link:hover {
+[data-theme='dark'] .nav-link:hover,
+[data-theme='dark'] .nav-link.active-route {
   color: var(--blue-sky);
 }
 
-.nav-link:hover::after {
+.nav-link:hover::after,
+.nav-link.active-route::after {
   width: 100%;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.cart-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  height: 2.45rem;
+  padding: 0 0.85rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-line);
+  background: var(--bg-paper);
+  color: var(--text-ink);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.cart-icon-btn:hover {
+  border-color: var(--blue-primary);
+  color: var(--blue-primary);
 }
 
 .order-badge {
@@ -283,13 +332,6 @@ function closeMobile() {
   color: #ffffff;
   font-size: 0.68rem;
   font-weight: 700;
-  letter-spacing: 0;
-}
-
-.header-actions {
-  display: flex;
-  align-items: center;
-  gap: 0.65rem;
 }
 
 .icon-circle {
@@ -302,7 +344,6 @@ function closeMobile() {
   display: grid;
   place-items: center;
   cursor: pointer;
-  transition: all 0.2s ease;
 }
 
 .icon-circle:hover {
@@ -382,7 +423,6 @@ function closeMobile() {
   grid-template-columns: repeat(3, 1fr);
   background: var(--bg-paper);
   border-top: 1px solid var(--border-line);
-  box-shadow: 0 -10px 30px -15px rgba(7, 17, 33, 0.35);
 }
 
 @media (min-width: 768px) {
@@ -402,6 +442,12 @@ function closeMobile() {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--text-ink);
+}
+
+.mbb-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
 }
 
 .mbb-primary {

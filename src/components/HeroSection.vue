@@ -1,6 +1,8 @@
 <script setup>
 import { ref, onMounted, onUnmounted } from 'vue'
+import { RouterLink } from 'vue-router'
 import gsap from 'gsap'
+import { useAppStore } from '../stores/appStore'
 import {
   Zap,
   ArrowRight,
@@ -25,6 +27,7 @@ import {
 } from '../data/siteData'
 
 const emit = defineEmits(['quick-estimate'])
+const { activeServices } = useAppStore()
 
 const activeIndex = ref(0)
 let slideTimer = null
@@ -126,14 +129,14 @@ onUnmounted(() => {
           <p class="hero-body">{{ SITE.heroBody }}</p>
 
           <div class="hero-ctas">
-            <a href="#order" class="btn-pill btn-ice hero-cta-main">
+            <RouterLink to="/cart" class="btn-pill btn-ice hero-cta-main">
               <Zap :size="15" />
               <span>Get a Free Estimate</span>
-            </a>
-            <a href="#services" class="btn-pill btn-outline-light">
+            </RouterLink>
+            <RouterLink to="/services" class="btn-pill btn-outline-light">
               <span>Explore Our Services</span>
               <ArrowRight :size="15" />
-            </a>
+            </RouterLink>
           </div>
 
           <!-- 4 Exact Trust Bar Badges -->
@@ -191,7 +194,7 @@ onUnmounted(() => {
 
             <div class="desk-row-2">
               <select v-model="quickForm.service" class="desk-select" aria-label="Select service">
-                <option v-for="svc in SERVICES" :key="svc.id" :value="svc.title">
+                <option v-for="svc in activeServices" :key="svc.id" :value="svc.title">
                   {{ svc.title }}
                 </option>
               </select>
@@ -268,10 +271,10 @@ onUnmounted(() => {
             <strong>{{ SITE.phones[1].display }}</strong>
           </div>
         </a>
-        <a href="#order" class="btn-pill btn-primary">
+        <RouterLink to="/cart" class="btn-pill btn-primary">
           <span>Order Generator</span>
           <ArrowRight :size="14" />
-        </a>
+        </RouterLink>
       </div>
     </div>
   </div>
