@@ -365,22 +365,29 @@ onUnmounted(() => {
   z-index: 2;
   display: flex;
   flex-direction: column;
-  gap: 2.25rem;
+  gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .hero-content {
+    gap: 2.25rem;
+  }
 }
 
 .hero-top-strip {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
+  gap: 0.5rem;
 }
 
 .hero-pills {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.65rem;
+  gap: 0.5rem;
+  min-width: 0;
 }
 
 .status-pill,
@@ -388,17 +395,38 @@ onUnmounted(() => {
 .slide-counter {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.42rem 0.9rem;
+  gap: 0.4rem;
+  padding: 0.34rem 0.7rem;
   border-radius: 999px;
-  font-size: 0.68rem;
+  font-size: 0.62rem;
   font-weight: 600;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   background: rgba(12, 35, 71, 0.68);
   border: 1px solid rgba(147, 197, 253, 0.28);
   color: #dbeafe;
   backdrop-filter: blur(8px);
+  white-space: nowrap;
+}
+
+@media (min-width: 640px) {
+  .status-pill,
+  .cred-pill,
+  .slide-counter {
+    padding: 0.42rem 0.9rem;
+    font-size: 0.68rem;
+    letter-spacing: 0.16em;
+  }
+}
+
+.cred-pill {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .cred-pill {
+    display: inline-flex;
+  }
 }
 
 .slide-counter {
@@ -429,9 +457,13 @@ onUnmounted(() => {
   }
 }
 
+.hero-left {
+  min-width: 0;
+}
+
 .hero-title {
-  font-size: clamp(2.4rem, 5vw, 4.1rem);
-  line-height: 1.1;
+  font-size: clamp(1.95rem, 7.2vw, 4.1rem);
+  line-height: 1.12;
   color: #f4f8ff;
   text-shadow: 0 12px 32px rgba(4, 11, 23, 0.55);
 }
@@ -443,75 +475,124 @@ onUnmounted(() => {
 
 .hero-script {
   font-family: var(--font-script);
-  font-size: clamp(1.55rem, 2.4vw, 2rem);
+  font-size: clamp(1.35rem, 4.5vw, 2rem);
   color: #93c5fd;
-  margin-top: 0.8rem;
+  margin-top: 0.65rem;
 }
 
 .hero-lead {
-  font-size: 1.08rem;
+  font-size: 0.98rem;
   font-weight: 600;
   color: #eef5ff;
-  margin-top: 1rem;
+  margin-top: 0.85rem;
   max-width: 38rem;
 }
 
+@media (min-width: 640px) {
+  .hero-lead {
+    font-size: 1.08rem;
+  }
+}
+
 .hero-body {
-  font-size: 0.96rem;
+  font-size: 0.9rem;
   color: #cbd9ee;
-  margin-top: 0.65rem;
+  margin-top: 0.55rem;
   max-width: 38rem;
-  line-height: 1.7;
+  line-height: 1.68;
+}
+
+@media (min-width: 640px) {
+  .hero-body {
+    font-size: 0.96rem;
+  }
 }
 
 .hero-ctas {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.9rem;
-  margin-top: 1.85rem;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.hero-ctas > * {
+  width: 100%;
+}
+
+@media (min-width: 520px) {
+  .hero-ctas {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0.9rem;
+    margin-top: 1.85rem;
+  }
+  .hero-ctas > * {
+    width: auto;
+  }
 }
 
 .hero-cta-main {
-  padding: 0.92rem 1.85rem;
+  padding: 0.88rem 1.75rem;
 }
 
 .hero-trust-strip {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.7rem;
-  margin-top: 2rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem;
+  margin-top: 1.5rem;
+}
+
+@media (min-width: 640px) {
+  .hero-trust-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+    margin-top: 2rem;
+  }
 }
 
 .trust-chip {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
-  padding: 0.48rem 0.85rem;
-  border-radius: 999px;
+  gap: 0.4rem;
+  padding: 0.45rem 0.7rem;
+  border-radius: 0.75rem;
   background: rgba(11, 29, 58, 0.62);
   border: 1px solid rgba(147, 197, 253, 0.22);
-  font-size: 0.78rem;
+  font-size: 0.72rem;
   font-weight: 500;
   color: #e2eeff;
 }
 
+@media (min-width: 640px) {
+  .trust-chip {
+    border-radius: 999px;
+    padding: 0.48rem 0.85rem;
+    font-size: 0.78rem;
+  }
+}
+
 .trust-icon {
   color: #60a5fa;
+  flex-shrink: 0;
 }
 
 /* Glassmorphic Direct Estimate Desk (HQ Design Signature Right Card) */
 .hero-desk-card {
+  min-width: 0;
+  width: 100%;
   background: rgba(8, 20, 42, 0.84);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
   border: 1px solid rgba(147, 197, 253, 0.28);
-  border-radius: 1.25rem;
-  padding: 1.6rem;
+  border-radius: 1.15rem;
+  padding: 1.25rem;
   box-shadow: 0 28px 65px -20px rgba(0, 0, 0, 0.65);
 }
 
 @media (min-width: 640px) {
   .hero-desk-card {
+    border-radius: 1.25rem;
     padding: 1.85rem;
   }
 }
@@ -585,7 +666,9 @@ onUnmounted(() => {
 .desk-input,
 .desk-select {
   width: 100%;
-  padding: 0.75rem 0.9rem;
+  min-width: 0;
+  max-width: 100%;
+  padding: 0.72rem 0.85rem;
   border-radius: 0.7rem;
   border: 1px solid rgba(147, 197, 253, 0.24);
   background: rgba(255, 255, 255, 0.08);
@@ -629,31 +712,48 @@ onUnmounted(() => {
 /* Bottom Hero Discipline Strip */
 .hero-bottom-strip {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
-  padding-top: 1.5rem;
+  gap: 0.75rem;
+  padding-top: 1.25rem;
   border-top: 1px solid rgba(147, 197, 253, 0.18);
 }
 
 .slide-tabs {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem;
+  flex-wrap: nowrap;
+  gap: 0.5rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  min-width: 0;
+  padding-bottom: 0.15rem;
+}
+
+.slide-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .slide-tabs {
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
 }
 
 .slide-tab {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.55rem 0.95rem;
+  gap: 0.45rem;
+  padding: 0.48rem 0.85rem;
   border-radius: 999px;
   border: 1px solid rgba(147, 197, 253, 0.25);
   background: rgba(11, 28, 56, 0.55);
   color: #cbdcf5;
-  font-size: 0.76rem;
+  font-size: 0.72rem;
   font-weight: 500;
+  white-space: nowrap;
+  flex-shrink: 0;
   cursor: pointer;
   transition: all 0.25s ease;
 }
@@ -735,9 +835,18 @@ onUnmounted(() => {
 
 .overlap-actions {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.85rem;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.75rem;
+}
+
+@media (min-width: 640px) {
+  .overlap-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.85rem;
+  }
 }
 
 .overlap-phone-card {
