@@ -1,0 +1,392 @@
+/* ==========================================================================
+   HQ Design Editorial Architecture System — Re-themed in Royal & Ice Blue
+   for Empire Electric & Renovation Inc. | Brooklyn, NY
+   ========================================================================== */
+
+:root {
+  /* Light Mode — Cool Alabaster Canvas & Royal Blue Accents */
+  --bg-canvas: #f4f7fc;
+  --bg-paper: #ffffff;
+  --bg-band: #e8effa;
+  --bg-subtle: #eff4fc;
+  --border-line: #cfddf0;
+  --border-strong: #b4c9e8;
+
+  --text-ink: #0b172a;
+  --text-muted: #4b607e;
+  --text-faint: #6f84a3;
+
+  /* Signature Blue Theme Palette */
+  --blue-primary: #1d63ed;
+  --blue-hover: #144ec4;
+  --blue-deep: #0c2347;
+  --blue-midnight: #071326;
+  --blue-sky: #60a5fa;
+  --blue-ice: #bfdbfe;
+  --blue-tint: rgba(29, 99, 237, 0.08);
+  --blue-glow: rgba(29, 99, 237, 0.24);
+
+  --header-bg: rgba(244, 247, 252, 0.9);
+  --shadow-card: 0 12px 32px -16px rgba(11, 23, 42, 0.12);
+  --shadow-elevated: 0 24px 60px -20px rgba(11, 23, 42, 0.22);
+
+  --font-display: 'Libre Caslon Text', Georgia, serif;
+  --font-sans: 'Archivo', 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --font-script: 'Caveat', cursive;
+}
+
+[data-theme='dark'] {
+  --bg-canvas: #071121;
+  --bg-paper: #0d1b33;
+  --bg-band: #0a162b;
+  --bg-subtle: #112240;
+  --border-line: rgba(147, 197, 253, 0.16);
+  --border-strong: rgba(147, 197, 253, 0.28);
+
+  --text-ink: #eef5ff;
+  --text-muted: #98b1d4;
+  --text-faint: #6f8bb3;
+
+  --blue-primary: #3b82f6;
+  --blue-hover: #60a5fa;
+  --blue-deep: #0b1e3d;
+  --blue-midnight: #040b17;
+  --blue-sky: #93c5fd;
+  --blue-ice: #dbeafe;
+  --blue-tint: rgba(59, 130, 246, 0.14);
+  --blue-glow: rgba(59, 130, 246, 0.35);
+
+  --header-bg: rgba(7, 17, 33, 0.9);
+  --shadow-card: 0 16px 40px -16px rgba(0, 0, 0, 0.55);
+  --shadow-elevated: 0 28px 70px -20px rgba(0, 0, 0, 0.72);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+@media (min-width: 1024px) {
+  html {
+    font-size: 16.5px;
+  }
+}
+
+@media (min-width: 1440px) {
+  html {
+    font-size: 17px;
+  }
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-canvas);
+  color: var(--text-ink);
+  font-family: var(--font-sans);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  margin: 0;
+  line-height: 1.18;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+/* Container matching HQ Design 1440px rhythm */
+.container {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .container {
+    padding-left: 1.75rem;
+    padding-right: 1.75rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .container {
+    padding-left: 2.5rem;
+    padding-right: 2.5rem;
+  }
+}
+
+/* Editorial Eyebrow Tag (.tecture-tag) */
+.tecture-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--blue-primary);
+}
+
+.tecture-tag::before {
+  content: '';
+  display: inline-block;
+  width: 1.75rem;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.75;
+}
+
+[data-theme='dark'] .tecture-tag {
+  color: var(--blue-sky);
+}
+
+/* Editorial Card (.tecture-card) */
+.tecture-card {
+  background: var(--bg-paper);
+  border: 1px solid var(--border-line);
+  border-radius: 0.85rem;
+  box-shadow: var(--shadow-card);
+  transition: border-color 0.28s ease, transform 0.28s ease, box-shadow 0.28s ease;
+}
+
+.tecture-card:hover {
+  border-color: var(--blue-primary);
+  box-shadow: var(--shadow-elevated);
+}
+
+/* Buttons matching HQ Design pill geometry */
+.btn-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  border-radius: 9999px;
+  padding: 0.8rem 1.6rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all 0.25s ease;
+  white-space: nowrap;
+}
+
+.btn-primary {
+  background: var(--blue-primary);
+  color: #ffffff;
+  border-color: var(--blue-primary);
+  box-shadow: 0 10px 24px -10px var(--blue-glow);
+}
+
+.btn-primary:hover {
+  background: var(--blue-hover);
+  border-color: var(--blue-hover);
+  transform: translateY(-1px);
+}
+
+.btn-ice {
+  background: linear-gradient(135deg, #60a5fa, #2563eb);
+  color: #ffffff;
+  border-color: rgba(147, 197, 253, 0.45);
+  box-shadow: 0 12px 28px -10px rgba(37, 99, 235, 0.55);
+}
+
+.btn-ice:hover {
+  background: linear-gradient(135deg, #93c5fd, #3b82f6);
+  transform: translateY(-1px);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--text-ink);
+  border-color: var(--border-strong);
+}
+
+.btn-outline:hover {
+  border-color: var(--blue-primary);
+  color: var(--blue-primary);
+  background: var(--blue-tint);
+}
+
+.btn-outline-light {
+  background: rgba(255, 255, 255, 0.06);
+  color: #f0f6ff;
+  border-color: rgba(191, 219, 254, 0.35);
+}
+
+.btn-outline-light:hover {
+  background: rgba(147, 197, 253, 0.16);
+  border-color: #93c5fd;
+}
+
+/* Headline Blue Gradient (.text-gradient-blue) */
+.text-gradient-blue {
+  background: linear-gradient(135deg, #bfdbfe 0%, #60a5fa 50%, #38bdf8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Section spacing & editorial header bar */
+.section-pad {
+  padding: 4.5rem 0;
+}
+
+@media (min-width: 1024px) {
+  .section-pad {
+    padding: 5.5rem 0;
+  }
+}
+
+.section-band {
+  background: var(--bg-band);
+  border-top: 1px solid var(--border-line);
+  border-bottom: 1px solid var(--border-line);
+}
+
+.section-header-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding-bottom: 1.75rem;
+  margin-bottom: 2.5rem;
+  border-bottom: 1px solid var(--border-line);
+}
+
+@media (min-width: 768px) {
+  .section-header-bar {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+}
+
+.section-title {
+  font-size: clamp(1.85rem, 3.2vw, 2.85rem);
+  color: var(--text-ink);
+  margin-top: 0.6rem;
+}
+
+.section-sub {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  max-width: 38rem;
+  margin-top: 0.55rem;
+}
+
+/* Form controls */
+.field-label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 0.4rem;
+}
+
+.field-input {
+  width: 100%;
+  padding: 0.72rem 0.95rem;
+  border-radius: 0.65rem;
+  border: 1px solid var(--border-line);
+  background: var(--bg-subtle);
+  color: var(--text-ink);
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.field-input:focus {
+  border-color: var(--blue-primary);
+  box-shadow: 0 0 0 3px var(--blue-tint);
+  background: var(--bg-paper);
+}
+
+/* Keyframes matching HQ Design */
+@keyframes heroKen {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.09);
+  }
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes pulseDot {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.8);
+  }
+}
+
+/* Scrollbar polish */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-canvas);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--blue-primary);
+}
