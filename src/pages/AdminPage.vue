@@ -1,9 +1,11 @@
 <script setup>
 import { ref, computed } from 'vue'
+import { RouterLink } from 'vue-router'
 import {
   Shield,
   LogOut,
   RefreshCw,
+  ArrowLeft,
   ClipboardList,
   Wrench,
   Image as ImageIcon,
@@ -266,6 +268,11 @@ async function handlePasswordChange() {
             <span>Default Admin Login:</span>
             <code>admin</code> / <code>empire2026</code>
           </div>
+          <div style="text-align: center; margin-top: 1rem">
+            <RouterLink to="/" class="btn-pill btn-outline">
+              <ArrowLeft :size="14" /><span>Back to Website</span>
+            </RouterLink>
+          </div>
         </div>
       </div>
     </section>
@@ -286,6 +293,9 @@ async function handlePasswordChange() {
             <p>Signed in as <strong>{{ state.adminUser || 'admin' }}</strong> — all edits save directly to the database &amp; update the live frontend.</p>
           </div>
           <div class="admin-top-btns">
+            <RouterLink to="/" class="btn-pill btn-outline-light">
+              <ArrowLeft :size="14" /><span>View Site</span>
+            </RouterLink>
             <button type="button" class="btn-pill btn-outline-light" @click="hydrateFromApi">
               <RefreshCw :size="14" /><span>Sync DB</span>
             </button>
@@ -630,7 +640,7 @@ async function handlePasswordChange() {
 </template>
 
 <style scoped>
-.page-top-offset { padding-top: 4.9rem; }
+.page-top-offset { padding-top: 0; }
 .login-section { padding: 5rem 0; min-height: 75vh; display: grid; place-items: center; }
 .login-wrap { max-width: 460px; }
 .login-card { padding: 2.25rem; }
@@ -648,7 +658,7 @@ async function handlePasswordChange() {
 .admin-banner h1 { font-size: clamp(1.9rem, 3.6vw, 2.8rem); color: #ffffff; margin-top: 0.65rem; }
 .admin-banner p { color: #bfd4f2; margin-top: 0.4rem; font-size: 0.92rem; }
 .db-pill { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.35rem 0.8rem; border-radius: 999px; background: rgba(59, 130, 246, 0.2); border: 1px solid rgba(147, 197, 253, 0.35); color: #dbeafe; font-size: 0.72rem; font-weight: 600; }
-.admin-top-btns { display: flex; gap: 0.65rem; }
+.admin-top-btns { display: flex; flex-wrap: wrap; gap: 0.65rem; }
 
 .admin-body { padding-top: 2.25rem; padding-bottom: 4.5rem; }
 .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 1rem; }
@@ -667,7 +677,8 @@ async function handlePasswordChange() {
 .filter-row { display: flex; flex-wrap: wrap; gap: 0.45rem; }
 .mini-pill { padding: 0.38rem 0.75rem; border-radius: 999px; border: 1px solid var(--border-line); background: var(--bg-subtle); color: var(--text-ink); font-size: 0.72rem; font-weight: 600; cursor: pointer; }
 .mini-pill.active { background: var(--blue-primary); border-color: var(--blue-primary); color: #ffffff; }
-.toolbar-search { max-width: 260px; }
+.toolbar-search { width: 100%; max-width: 260px; }
+@media (max-width: 640px) { .toolbar-search { max-width: 100%; } }
 
 .table-wrap { overflow-x: auto; }
 .admin-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
@@ -685,10 +696,11 @@ async function handlePasswordChange() {
 .crud-split { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
 @media (min-width: 1024px) { .crud-split { grid-template-columns: 5fr 7fr; } }
 .crud-form { display: grid; gap: 0.9rem; }
-.form-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem; }
+.form-2 { display: grid; grid-template-columns: 1fr; gap: 0.85rem; }
+@media (min-width: 560px) { .form-2 { grid-template-columns: 1fr 1fr; } }
 .crud-btns { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.35rem; }
 .crud-list { display: grid; gap: 0.85rem; }
-.crud-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; padding: 0.95rem; border-radius: 0.8rem; background: var(--bg-subtle); border: 1px solid var(--border-line); }
+.crud-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 1rem; padding: 0.95rem; border-radius: 0.8rem; background: var(--bg-subtle); border: 1px solid var(--border-line); }
 .crud-row strong { display: block; font-size: 0.95rem; margin-top: 0.2rem; }
 .crud-row p { font-size: 0.84rem; color: var(--text-muted); margin-top: 0.25rem; }
 .cat-badge { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--blue-primary); }

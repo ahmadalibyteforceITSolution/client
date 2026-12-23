@@ -38,12 +38,11 @@ function scrollToTop() {
         </div>
 
         <div>
-          <h4 class="footer-col-title">TOOLS &amp; ADMIN</h4>
+          <h4 class="footer-col-title">TOOLS &amp; POLICIES</h4>
           <ul class="footer-links">
             <li><RouterLink to="/cart">Cart &amp; Order Generator</RouterLink></li>
             <li><RouterLink to="/faq">Questions (FAQ)</RouterLink></li>
             <li><RouterLink to="/faq#legal">Privacy Policy &amp; Terms</RouterLink></li>
-            <li><RouterLink to="/admin">Admin Panel</RouterLink></li>
           </ul>
         </div>
 

@@ -9,8 +9,7 @@ import {
   X,
   ShoppingCart,
   MessageCircle,
-  FileText,
-  Shield
+  FileText
 } from 'lucide-vue-next'
 import { SITE } from '../data/siteData'
 import { useAppStore } from '../stores/appStore'
@@ -25,8 +24,7 @@ const PAGE_LINKS = [
   { label: 'Gallery', to: '/gallery' },
   { label: 'Order', to: '/cart' },
   { label: 'FAQ', to: '/faq' },
-  { label: 'Contact', to: '/contact' },
-  { label: 'Admin', to: '/admin', isAdmin: true }
+  { label: 'Contact', to: '/contact' }
 ]
 
 function closeMobile() {
@@ -59,7 +57,6 @@ function closeMobile() {
           active-class="active-route"
           :exact="item.to === '/'"
         >
-          <Shield v-if="item.isAdmin" :size="13" />
           <span>{{ item.label }}</span>
         </RouterLink>
       </nav>

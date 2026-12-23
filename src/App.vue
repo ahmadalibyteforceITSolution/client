@@ -1,6 +1,6 @@
 <script setup>
-import { onMounted } from 'vue'
-import { RouterView } from 'vue-router'
+import { onMounted, computed } from 'vue'
+import { RouterView, useRoute } from 'vue-router'
 import { Phone, MessageCircle } from 'lucide-vue-next'
 import SiteHeader from './components/SiteHeader.vue'
 import SiteFooter from './components/SiteFooter.vue'
@@ -9,6 +9,8 @@ import BlueBulbCursor from './components/BlueBulbCursor.vue'
 import { SITE } from './data/siteData'
 import { useAppStore } from './stores/appStore'
 
+const route = useRoute()
+const isAdminRoute = computed(() => route.path.startsWith('/admin'))
 const { state, applyTheme, hydrateFromApi } = useAppStore()
 
 onMounted(() => {
@@ -20,17 +22,17 @@ onMounted(() => {
 <template>
   <div class="app-shell">
     <BlueBulbCursor />
-    <SiteHeader />
+    <SiteHeader v-if="!isAdminRoute" />
 
     <main>
       <RouterView />
     </main>
 
-    <SiteFooter />
-    <CartDrawer />
+    <SiteFooter v-if="!isAdminRoute" />
+    <CartDrawer v-if="!isAdminRoute" />
 
     <!-- Desktop Floating Quick Actions (bottom-left like HQ Design) -->
-    <div class="floating-fabs">
+    <div v-if="!isAdminRoute" class="floating-fabs">
       <a
         id="wafloat"
         :href="`https://wa.me/${SITE.phones[0].wa}`"

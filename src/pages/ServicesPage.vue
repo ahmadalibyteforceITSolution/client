@@ -14,12 +14,25 @@ import {
   Check,
   Search,
   Plus,
+  Minus,
   ShoppingCart
 } from 'lucide-vue-next'
 import { SERVICE_CATEGORIES } from '../data/siteData'
 import { useAppStore } from '../stores/appStore'
 
-const { activeServices, totalCartCount, addToCart, openCartDrawer } = useAppStore()
+const {
+  state,
+  activeServices,
+  totalCartCount,
+  addToCart,
+  incrementCartItem,
+  decrementCartItem,
+  openCartDrawer
+} = useAppStore()
+
+function getCartIndex(title) {
+  return state.cart.findIndex((i) => i.service === title)
+}
 
 const searchQuery = ref('')
 const activeCategory = ref('All')
@@ -119,7 +132,22 @@ const filteredServices = computed(() => {
               </li>
             </ul>
 
-            <div class="card-cart-row">
+            <div v-if="getCartIndex(svc.title) !== -1" class="card-in-cart-row">
+              <div class="inline-stepper">
+                <button type="button" aria-label="Decrease" @click="decrementCartItem(getCartIndex(svc.title))">
+                  <Minus :size="14" />
+                </button>
+                <span>{{ state.cart[getCartIndex(svc.title)].qty }} in Cart</span>
+                <button type="button" aria-label="Increase" @click="incrementCartItem(getCartIndex(svc.title))">
+                  <Plus :size="14" />
+                </button>
+              </div>
+              <button type="button" class="btn-pill btn-outline view-cart-mini" @click="openCartDrawer">
+                <ShoppingCart :size="14" />
+                <span>Cart</span>
+              </button>
+            </div>
+            <div v-else class="card-cart-row">
               <input
                 type="number"
                 min="1"
@@ -176,6 +204,12 @@ const filteredServices = computed(() => {
 .svc-features li { display: flex; align-items: center; gap: 0.5rem; }
 .feat-ic { color: var(--blue-primary); flex-shrink: 0; }
 .card-cart-row { margin-top: auto; display: flex; gap: 0.6rem; }
+.card-in-cart-row { margin-top: auto; display: flex; gap: 0.6rem; align-items: center; }
+.inline-stepper { flex: 1; display: flex; align-items: center; justify-content: space-between; border: 1.5px solid var(--blue-primary); border-radius: 999px; background: var(--blue-tint); overflow: hidden; height: 2.65rem; }
+.inline-stepper button { width: 2.4rem; height: 100%; border: none; background: transparent; color: var(--blue-primary); display: grid; place-items: center; cursor: pointer; }
+.inline-stepper button:hover { background: var(--blue-primary); color: #ffffff; }
+.inline-stepper span { font-size: 0.76rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--blue-primary); }
+.view-cart-mini { padding: 0.62rem 1rem; }
 .qty-in { width: 4.5rem; text-align: center; }
 .add-btn { flex: 1; }
 .empty-state { text-align: center; padding: 3rem 1rem; color: var(--text-muted); display: grid; gap: 1rem; justify-items: center; }
