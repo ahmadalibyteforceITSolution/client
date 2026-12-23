@@ -810,12 +810,12 @@ onUnmounted(() => {
 .overlap-bar {
   background: var(--bg-paper);
   border: 1px solid var(--border-line);
-  border-radius: 1.35rem;
-  padding: 1.5rem 1.75rem;
+  border-radius: 1.25rem;
+  padding: 1.25rem;
   box-shadow: var(--shadow-elevated);
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
+  gap: 1rem;
 }
 
 @media (min-width: 1024px) {
@@ -824,25 +824,31 @@ onUnmounted(() => {
     align-items: center;
     justify-content: space-between;
     padding: 1.6rem 2.25rem;
+    gap: 1.25rem;
   }
 }
 
 .overlap-title {
-  font-size: 1.3rem;
-  margin-top: 0.45rem;
+  font-size: 1.15rem;
+  margin-top: 0.4rem;
   color: var(--text-ink);
 }
 
+@media (min-width: 640px) {
+  .overlap-title {
+    font-size: 1.3rem;
+  }
+}
+
 .overlap-actions {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 0.75rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.65rem;
 }
 
 @media (min-width: 640px) {
   .overlap-actions {
-    flex-direction: row;
+    display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 0.85rem;
@@ -850,15 +856,23 @@ onUnmounted(() => {
 }
 
 .overlap-phone-card {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 0.65rem;
-  padding: 0.6rem 1rem;
+  gap: 0.7rem;
+  padding: 0.72rem 1rem;
   border-radius: 0.8rem;
   border: 1px solid var(--border-line);
   background: var(--bg-subtle);
-  flex: 1 1 180px;
+  width: 100%;
   transition: border-color 0.2s ease;
+}
+
+@media (min-width: 640px) {
+  .overlap-phone-card {
+    display: inline-flex;
+    width: auto;
+    padding: 0.6rem 1rem;
+  }
 }
 
 .overlap-phone-card:hover {

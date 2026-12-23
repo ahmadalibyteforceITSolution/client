@@ -42,7 +42,8 @@ function closeMobile() {
         <span class="brand-divider" aria-hidden="true"></span>
         <span class="brand-text">
           <span class="brand-title">
-            Empire <span class="brand-amp">&amp;</span> Renovation
+            <span class="brand-mobile-name">Empire <span class="brand-amp">Electric</span></span>
+            <span class="brand-desktop-name">Empire <span class="brand-amp">&amp;</span> Renovation</span>
           </span>
           <span class="brand-sub">{{ SITE.brandSub }}</span>
         </span>
@@ -251,11 +252,22 @@ function closeMobile() {
 
 .brand-title {
   font-family: var(--font-display);
-  font-size: 0.92rem;
+  font-size: 0.96rem;
   color: var(--text-ink);
   white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+}
+
+.brand-desktop-name {
+  display: none;
+}
+
+@media (min-width: 480px) {
+  .brand-mobile-name {
+    display: none;
+  }
+  .brand-desktop-name {
+    display: inline;
+  }
 }
 
 @media (min-width: 640px) {
