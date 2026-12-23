@@ -355,7 +355,8 @@ function exportCsv() {
                   name="phone"
                   type="tel"
                   required
-                  pattern="[0-9+() .-]{7,20}"
+                  minlength="7"
+                  maxlength="20"
                   autocomplete="tel"
                   class="field-input"
                 />
