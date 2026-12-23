@@ -18,6 +18,8 @@ import {
   FileText,
   Check,
   Plus,
+  Minus,
+  ShoppingCart,
   ArrowRight,
   Phone,
   MapPin,
@@ -30,7 +32,11 @@ import { useAppStore } from '../stores/appStore'
 gsap.registerPlugin(ScrollTrigger)
 
 const router = useRouter()
-const { state, activeServices, addToCart, setPrefill } = useAppStore()
+const { state, activeServices, addToCart, incrementCartItem, decrementCartItem, openCartDrawer, setPrefill } = useAppStore()
+
+function getCartIndex(title) {
+  return state.cart.findIndex((i) => i.service === title)
+}
 const pageRef = ref(null)
 let ctx = null
 
@@ -181,7 +187,23 @@ onUnmounted(() => {
                 <span>{{ feat }}</span>
               </li>
             </ul>
+            <div v-if="getCartIndex(svc.title) !== -1" class="card-in-cart-row">
+              <div class="inline-stepper">
+                <button type="button" aria-label="Decrease" @click="decrementCartItem(getCartIndex(svc.title))">
+                  <Minus :size="14" />
+                </button>
+                <span>{{ state.cart[getCartIndex(svc.title)].qty }} in Cart</span>
+                <button type="button" aria-label="Increase" @click="incrementCartItem(getCartIndex(svc.title))">
+                  <Plus :size="14" />
+                </button>
+              </div>
+              <button type="button" class="btn-pill btn-outline view-cart-mini" @click="openCartDrawer">
+                <ShoppingCart :size="14" />
+                <span>Cart</span>
+              </button>
+            </div>
             <button
+              v-else
               type="button"
               class="btn-pill btn-primary svc-add-btn"
               @click="addToCart(svc.title, 1, true)"
@@ -321,6 +343,12 @@ onUnmounted(() => {
 .svc-features li { display: flex; align-items: center; gap: 0.5rem; }
 .feat-check { color: var(--blue-primary); flex-shrink: 0; }
 .svc-add-btn { margin-top: auto; width: 100%; }
+.card-in-cart-row { margin-top: auto; display: flex; gap: 0.6rem; align-items: center; }
+.inline-stepper { flex: 1; display: flex; align-items: center; justify-content: space-between; border: 1.5px solid var(--blue-primary); border-radius: 999px; background: var(--blue-tint); overflow: hidden; height: 2.65rem; }
+.inline-stepper button { width: 2.4rem; height: 100%; border: none; background: transparent; color: var(--blue-primary); display: grid; place-items: center; cursor: pointer; }
+.inline-stepper button:hover { background: var(--blue-primary); color: #ffffff; }
+.inline-stepper span { font-size: 0.76rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--blue-primary); }
+.view-cart-mini { padding: 0.62rem 1rem; }
 .portfolio-grid { display: grid; grid-template-columns: 1fr; gap: 2.5rem 1.75rem; }
 @media (min-width: 640px) { .portfolio-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 1024px) { .portfolio-grid { grid-template-columns: repeat(3, 1fr); } }
