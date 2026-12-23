@@ -27,6 +27,7 @@ const serviceSchema = new mongoose.Schema(
     description: { type: String, default: '' },
     features: { type: [String], default: [] },
     icon: { type: String, default: 'zap' },
+    image: { type: String, default: '' },
     active: { type: Boolean, default: true }
   },
   { timestamps: true }

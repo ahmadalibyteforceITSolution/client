@@ -1,7 +1,14 @@
 import 'dotenv/config'
+import dns from 'node:dns'
 import http from 'node:http'
 import crypto from 'node:crypto'
 import mongoose from 'mongoose'
+
+try {
+  dns.setServers(['8.8.8.8', '1.1.1.1'])
+} catch {
+  // ignore if restricted
+}
 import {
   AdminModel,
   SessionModel,
@@ -82,7 +89,7 @@ async function seedMongoIfEmpty() {
 
 async function connectDatabase() {
   try {
-    await mongoose.connect(MONGODB_URI, { serverSelectionTimeoutMS: 2500 })
+    await mongoose.connect(MONGODB_URI, { serverSelectionTimeoutMS: 10000 })
     await seedMongoIfEmpty()
     dbEngine = 'mongodb'
     console.log(`Connected to MongoDB (${MONGODB_URI})`)
