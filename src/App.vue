@@ -27,6 +27,7 @@ import SiteHeader from './components/SiteHeader.vue'
 import HeroSection from './components/HeroSection.vue'
 import OrderGeneratorSection from './components/OrderGeneratorSection.vue'
 import ContactAndLegalSection from './components/ContactAndLegalSection.vue'
+import BlueBulbCursor from './components/BlueBulbCursor.vue'
 import {
   SITE,
   ABOUT,
@@ -225,6 +226,7 @@ onUnmounted(() => {
 
 <template>
   <div ref="appRoot" class="app-shell">
+    <BlueBulbCursor />
     <SiteHeader
       :theme="theme"
       :cart-count="totalCartCount"
