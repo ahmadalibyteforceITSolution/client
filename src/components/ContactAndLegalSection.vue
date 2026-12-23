@@ -356,9 +356,14 @@ function scrollToTop() {
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand-col">
-          <div class="footer-banner-tag">
-            <Zap :size="14" />
-            <span>{{ SITE.footerBanner }}</span>
+          <div class="footer-logo-row">
+            <span class="footer-logo-wrap">
+              <img src="/images/logo.png" alt="Empire Electric & Renovation Inc. logo" class="footer-logo-img" />
+            </span>
+            <div class="footer-banner-tag">
+              <Zap :size="14" />
+              <span>{{ SITE.footerBanner }}</span>
+            </div>
           </div>
           <h3 class="footer-brand-name">{{ SITE.brandFull }}</h3>
           <p class="footer-bio">
@@ -780,6 +785,33 @@ function scrollToTop() {
   .footer-grid {
     grid-template-columns: 2fr 1fr 1fr 1.3fr;
   }
+}
+
+.footer-logo-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.footer-logo-wrap {
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  background: #060f1e;
+  border: 1.5px solid rgba(59, 130, 246, 0.45);
+  padding: 0.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 24px -10px var(--blue-glow);
+}
+
+.footer-logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
 .footer-banner-tag {

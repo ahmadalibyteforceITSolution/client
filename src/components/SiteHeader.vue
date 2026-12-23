@@ -21,8 +21,8 @@ function closeMobile() {
     <div class="container header-inner">
       <!-- Brand Lockup matching HQ Design: Square emblem + hairline divider + Serif title + tracked subtitle -->
       <a href="#home" class="brand-lockup" @click="closeMobile">
-        <span class="brand-emblem" aria-hidden="true">
-          <Zap :size="20" :stroke-width="2.2" />
+        <span class="brand-logo-wrap">
+          <img src="/images/logo.png" alt="Empire Electric & Renovation Inc. logo" class="brand-logo-img" />
         </span>
         <span class="brand-divider" aria-hidden="true"></span>
         <span class="brand-text">
@@ -154,15 +154,31 @@ function closeMobile() {
   flex-shrink: 0;
 }
 
-.brand-emblem {
-  width: 2.5rem;
-  height: 2.5rem;
-  border-radius: 0.65rem;
-  background: linear-gradient(135deg, var(--blue-primary), var(--blue-deep));
-  color: #ffffff;
-  display: grid;
-  place-items: center;
-  box-shadow: 0 8px 20px -8px var(--blue-glow);
+.brand-logo-wrap {
+  width: 2.85rem;
+  height: 2.85rem;
+  border-radius: 0.7rem;
+  overflow: hidden;
+  background: #060f1e;
+  border: 1.5px solid rgba(59, 130, 246, 0.45);
+  box-shadow: 0 8px 22px -8px var(--blue-glow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.2rem;
+  flex-shrink: 0;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.brand-lockup:hover .brand-logo-wrap {
+  transform: scale(1.04);
+  border-color: var(--blue-primary);
+}
+
+.brand-logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
 .brand-divider {
